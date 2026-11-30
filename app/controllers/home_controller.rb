@@ -1,5 +1,6 @@
 class HomeController < ApplicationController
   before_action :authenticate_user!
+  before_action :store_last_index_path, only: [ :index ]
 
   def index
     if current_user.school?
@@ -47,5 +48,11 @@ class HomeController < ApplicationController
         { state: state_key, schools: active_schools } if active_schools.any?
       end.compact
     end
+  end
+
+  private
+
+  def store_last_index_path
+    session[:last_tickets_path] = request.fullpath if request.format.html?
   end
 end
