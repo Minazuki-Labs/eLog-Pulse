@@ -149,8 +149,8 @@ RSpec.describe TicketMailer, type: :mailer do
         expect(mail.attachments.size).to eq(1)
         csv_attachment = mail.attachments.first
         expect(csv_attachment.filename).to match(/\Aticket_warning_report_\d{4}-\d{2}-\d{2}\.csv\z/)
-        expect(csv_attachment.body.decoded).to include(new_case_warn.id.to_s, in_progress_warn.id.to_s)
-        expect(csv_attachment.body.decoded).not_to include(fresh_ticket.id.to_s, completed_old.id.to_s)
+        csv_ticket_ids = CSV.parse(csv_attachment.body.decoded, headers: true).map { |row| row["Ticket ID"].to_i }
+        expect(csv_ticket_ids).to contain_exactly(new_case_warn.id, in_progress_warn.id)
       end
     end
   end
