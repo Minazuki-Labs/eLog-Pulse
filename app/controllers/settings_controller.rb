@@ -13,6 +13,9 @@ class SettingsController < ApplicationController
   def update
     if current_user.admin? && params[:app_config].present?
       AppConfig.group_email = params[:app_config][:group_email] if params[:app_config][:group_email].present?
+      if params[:app_config].key?(:warning_report_email)
+        AppConfig.warning_report_email = params[:app_config][:warning_report_email].to_s.strip.presence
+      end
     end
 
     if @user.school?

@@ -29,6 +29,14 @@
                 placeholder: "notifications@example.com",
                 class: "block w-full px-4 py-3.5 border-2 border-slate-100 bg-slate-50 rounded-2xl text-sm font-medium focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 focus:bg-white transition-all text-slate-700" %>
           </div>
+
+          <div>
+            <%= label_tag "app_config[warning_report_email]", "Warning Report Email", class: "block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5 ml-1" %>
+            <%= email_field_tag "app_config[warning_report_email]", AppConfig.warning_report_email,
+                placeholder: "reports@example.com",
+                class: "block w-full px-4 py-3.5 border-2 border-slate-100 bg-slate-50 rounded-2xl text-sm font-medium focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 focus:bg-white transition-all text-slate-700" %>
+            <p class="text-xs text-slate-400 mt-1.5 ml-1">Receives the monthly ticket warning report on the 1st of each month. Leave blank to disable.</p>
+          </div>
         </div>
       </div>
     <% end %>

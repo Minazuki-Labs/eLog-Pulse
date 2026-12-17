@@ -1,11 +1,13 @@
 class AppConfig < ApplicationRecord
   validates :key, presence: true, uniqueness: true
 
-  def self.group_email
-    find_by(key: "group_email")&.value
-  end
+  %w[group_email warning_report_email].each do |config_key|
+    define_singleton_method(config_key) do
+      find_by(key: config_key)&.value
+    end
 
-  def self.group_email=(email)
-    find_or_initialize_by(key: "group_email").update!(value: email)
+    define_singleton_method("#{config_key}=") do |val|
+      find_or_initialize_by(key: config_key).update!(value: val)
+    end
   end
 end

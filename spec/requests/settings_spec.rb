@@ -42,5 +42,48 @@ RSpec.describe "Settings", type: :request do
       expect(SchoolEmail.exists?(extra_email.id)).to be false
       expect(response).to redirect_to(edit_setting_path)
     end
+
+    context "when signed in as an admin" do
+      let(:admin_user) { create(:user, :employee, :admin, email: "admin@example.com") }
+
+      before do
+        sign_in admin_user
+      end
+
+      it "saves the warning_report_email setting" do
+        patch setting_path, params: {
+          app_config: { warning_report_email: "reports@example.com" },
+          user: { name: admin_user.name, username: admin_user.username, email: admin_user.email }
+        }
+
+        expect(AppConfig.warning_report_email).to eq("reports@example.com")
+        expect(response).to redirect_to(edit_setting_path)
+      end
+
+      it "clears the warning_report_email setting when submitted blank" do
+        AppConfig.warning_report_email = "reports@example.com"
+
+        patch setting_path, params: {
+          app_config: { warning_report_email: "   " },
+          user: { name: admin_user.name, username: admin_user.username, email: admin_user.email }
+        }
+
+        expect(AppConfig.warning_report_email).to be_nil
+        expect(response).to redirect_to(edit_setting_path)
+      end
+    end
+
+    context "when signed in as a non-admin" do
+      it "does not update warning_report_email" do
+        AppConfig.warning_report_email = "original@example.com"
+
+        patch setting_path, params: {
+          app_config: { warning_report_email: "attacker@example.com" },
+          user: { name: school.name }
+        }
+
+        expect(AppConfig.warning_report_email).to eq("original@example.com")
+      end
+    end
   end
 end
