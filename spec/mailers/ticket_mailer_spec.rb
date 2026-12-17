@@ -139,10 +139,12 @@ RSpec.describe TicketMailer, type: :mailer do
 
         expect(mail.to).to eq([ "reports@example.com" ])
         expect(mail.subject).to include("2 Tickets")
-        expect(mail.body.encoded).to include("##{new_case_warn.id}")
-        expect(mail.body.encoded).to include("##{in_progress_warn.id}")
-        expect(mail.body.encoded).not_to include("##{fresh_ticket.id}")
-        expect(mail.body.encoded).not_to include("##{completed_old.id}")
+
+        html_body = mail.html_part.body.decoded
+        expect(html_body).to include("##{new_case_warn.id}")
+        expect(html_body).to include("##{in_progress_warn.id}")
+        expect(html_body).not_to include("##{fresh_ticket.id}")
+        expect(html_body).not_to include("##{completed_old.id}")
 
         expect(mail.attachments.size).to eq(1)
         csv_attachment = mail.attachments.first
