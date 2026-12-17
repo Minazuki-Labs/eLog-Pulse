@@ -1,0 +1,57 @@
+<table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; margin-bottom: 24px;">
+  <tr>
+    <td style="padding: 20px 24px;">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 16px;">
+        <tr>
+          <td>
+            <span style="display: inline-block; padding: 4px 12px; font-size: 11px; font-weight: 800; text-transform: uppercase; background-color: <%= badge_bg %>; color: <%= badge_color %>; border-radius: 9999px; margin-bottom: 6px;">
+              <%= badge_label %>
+            </span>
+            <h3 style="margin: 4px 0 2px 0; font-size: 17px; font-weight: 900; color: #0f172a;">
+              <%= title %> (<%= tickets.size %>)
+            </h3>
+            <p style="margin: 0; font-size: 12px; color: #64748b;">
+              <%= subtitle %>
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+        <thead>
+          <tr style="background-color: #f1f5f9;">
+            <th align="left" style="padding: 10px 12px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; border-bottom: 1px solid #e2e8f0;">Ticket</th>
+            <th align="left" style="padding: 10px 12px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; border-bottom: 1px solid #e2e8f0;">School &amp; Location</th>
+            <th align="left" style="padding: 10px 12px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; border-bottom: 1px solid #e2e8f0;">Equipment / Issue</th>
+            <th align="left" style="padding: 10px 12px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; border-bottom: 1px solid #e2e8f0;">Assignee</th>
+            <th align="right" style="padding: 10px 12px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; border-bottom: 1px solid #e2e8f0;"><%= date_column_label %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% tickets.each_with_index do |ticket, idx| %>
+            <% border_style = idx < tickets.size - 1 ? "border-bottom: 1px solid #f1f5f9;" : "" %>
+            <tr>
+              <td style="padding: 12px; font-size: 13px; font-weight: 800; color: #0f172a; vertical-align: top; <%= border_style %>">
+                #<%= ticket.id %>
+              </td>
+              <td style="padding: 12px; font-size: 12px; color: #334155; vertical-align: top; <%= border_style %>">
+                <strong style="color: #0f172a; display: block;"><%= ticket.school&.name || "N/A" %></strong>
+                <span style="color: #64748b;"><%= ticket.location&.name %></span>
+              </td>
+              <td style="padding: 12px; font-size: 12px; color: #334155; vertical-align: top; <%= border_style %>">
+                <strong style="color: #0f172a; display: block;"><%= ticket.equipment&.equipment_category&.name || "Equipment ##{ticket.equipment_id}" %></strong>
+                <span style="color: #64748b;"><%= ticket.issue_type&.name %></span>
+              </td>
+              <td style="padding: 12px; font-size: 12px; color: #334155; vertical-align: top; <%= border_style %>">
+                <%= ticket.assignee&.name || "Unassigned" %>
+              </td>
+              <td align="right" style="padding: 12px; font-size: 12px; color: #64748b; white-space: nowrap; vertical-align: top; <%= border_style %>">
+                <%= ticket.public_send(date_attribute)&.strftime("%d %b %Y") %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+</table>

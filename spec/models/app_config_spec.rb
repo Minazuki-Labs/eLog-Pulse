@@ -44,5 +44,35 @@ RSpec.describe AppConfig, type: :model do
         expect(existing.reload.value).to eq("new@example.com")
       end
     end
+
+    describe ".warning_report_email" do
+      it "returns nil when the warning_report_email record does not exist" do
+        expect(described_class.warning_report_email).to be_nil
+      end
+
+      it "returns the value when the warning_report_email record exists" do
+        create(:app_config, key: "warning_report_email", value: "reports@example.com")
+
+        expect(described_class.warning_report_email).to eq("reports@example.com")
+      end
+    end
+
+    describe ".warning_report_email=" do
+      it "creates a new warning_report_email record when none exists" do
+        expect {
+          described_class.warning_report_email = "reports@example.com"
+        }.to change(described_class, :count).by(1)
+
+        expect(described_class.warning_report_email).to eq("reports@example.com")
+      end
+
+      it "allows clearing the warning_report_email to nil" do
+        create(:app_config, key: "warning_report_email", value: "reports@example.com")
+
+        described_class.warning_report_email = nil
+
+        expect(described_class.warning_report_email).to be_nil
+      end
+    end
   end
 end

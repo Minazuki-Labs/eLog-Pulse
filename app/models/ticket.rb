@@ -21,6 +21,8 @@ class Ticket < ApplicationRecord
   scope :open, -> { where(status: [ :new_case ]) }
   scope :recent, -> { order(created_at: :desc) }
   scope :not_completed, -> { where.not(status: :completed) }
+  scope :new_case_warnings, -> { where(status: :new_case, created_at: ..business_days_ago(3)) }
+  scope :in_progress_warnings, -> { where(status: :in_progress, updated_at: ..business_days_ago(14)) }
 
   after_create :send_new_ticket_notification
 
@@ -76,9 +78,7 @@ class Ticket < ApplicationRecord
     end
   end
 
-  private
-
-  def business_days_ago(business_days)
+  def self.business_days_ago(business_days)
     current_date = Time.current
     added_days = 0
 
@@ -88,6 +88,12 @@ class Ticket < ApplicationRecord
     end
 
     current_date
+  end
+
+  private
+
+  def business_days_ago(business_days)
+    self.class.business_days_ago(business_days)
   end
 
   def equipment_must_belong_to_location
