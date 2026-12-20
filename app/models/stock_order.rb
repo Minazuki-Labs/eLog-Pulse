@@ -28,6 +28,7 @@ class StockOrder < ApplicationRecord
   validate :prevent_self_approval_or_duplicate, on: [ :create, :update ]
 
   before_save :auto_set_in_delivery_status
+  before_save :record_approval_timestamps
 
   after_create :send_creation_and_first_approval_emails
   after_update :check_status_and_assignment_changes
@@ -108,6 +109,17 @@ class StockOrder < ApplicationRecord
 
     if saved_change_to_status? && completed? && contractor.present?
       StockOrderMailer.order_completed(self).deliver_later
+    end
+  end
+
+  def record_approval_timestamps
+    if (will_save_change_to_approver_2_id? && approver_2_id.present?) ||
+      (will_save_change_to_contractor_id? && contractor_id.present?)
+      self.approver_1_approved_at ||= Time.current if approver_1_id.present?
+    end
+
+    if will_save_change_to_contractor_id? && contractor_id.present?
+      self.approver_2_approved_at ||= Time.current if approver_2_id.present?
     end
   end
 end
