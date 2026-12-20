@@ -208,12 +208,26 @@
 
           <div>
             <span class="block text-[9px] uppercase font-bold text-slate-400 mb-0.5">First Approval</span>
-            <p class="text-slate-900 font-bold text-xs"><%= displayed_order.approver_1&.name || "Not assigned" %></p>
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="text-slate-900 font-bold text-xs"><%= displayed_order.approver_1&.name || "Not assigned" %></p>
+              <% if displayed_order.approver_1_approved_at.present? %>
+                <span class="text-[10px] font-mono text-emerald-600 whitespace-nowrap">
+                  <%= displayed_order.approver_1_approved_at.strftime("%d %b %Y, %H:%M") %>
+                </span>
+              <% end %>
+            </div>
           </div>
 
           <div>
             <span class="block text-[9px] uppercase font-bold text-slate-400 mb-0.5">Second Approval</span>
-            <p class="text-slate-900 font-bold text-xs"><%= displayed_order.approver_2&.name || "Not assigned" %></p>
+            <div class="flex items-baseline justify-between gap-2">
+              <p class="text-slate-900 font-bold text-xs"><%= displayed_order.approver_2&.name || "Not assigned" %></p>
+              <% if displayed_order.approver_2_approved_at.present? %>
+                <span class="text-[10px] font-mono text-emerald-600 whitespace-nowrap">
+                  <%= displayed_order.approver_2_approved_at.strftime("%d %b %Y, %H:%M") %>
+                </span>
+              <% end %>
+            </div>
           </div>
 
           <div>
