@@ -74,3 +74,38 @@
     <% end %>
   </tbody>
 </table>
+
+<%
+  approvals = []
+  if @stock_order.approver_1.present? && @stock_order.approver_1_approved_at.present?
+    approvals << { name: @stock_order.approver_1.name, date: @stock_order.approver_1_approved_at }
+  end
+  if @stock_order.approver_2.present? && @stock_order.approver_2_approved_at.present?
+    approvals << { name: @stock_order.approver_2.name, date: @stock_order.approver_2_approved_at }
+  end
+%>
+
+<% if approvals.any? %>
+  <h3 style="margin: 0 0 12px 0; font-size: 16px; font-weight: 800; color: #1e293b; letter-spacing: -0.02em;">
+    Approvals
+  </h3>
+
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; margin-bottom: 24px;">
+    <tr>
+      <td style="padding: 16px 24px;">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+          <% approvals.each_with_index do |approval, index| %>
+            <tr>
+              <td style="<%= index < approvals.length - 1 ? 'padding-bottom: 10px;' : '' %> font-size: 13px; color: #64748b;">
+                <strong>Approved by:</strong>
+                <span style="color: #1e293b; font-weight: 600;"><%= approval[:name] %></span>
+                <span style="color: #94a3b8;">&bull;</span>
+                <span style="color: #334155; font-weight: 500;"><%= approval[:date].strftime("%d %b %Y, %I:%M %p") %></span>
+              </td>
+            </tr>
+          <% end %>
+        </table>
+      </td>
+    </tr>
+  </table>
+<% end %>

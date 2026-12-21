@@ -98,6 +98,33 @@ RSpec.describe StockOrder, type: :model do
       expect(order).not_to be_valid
       expect(order.errors[:contractor_id]).to be_present
     end
+
+    it "records approver_1_approved_at when approver_2 is assigned" do
+      company = Company.create!(name: "Vendor Corp")
+      order = build_valid_order(company: company)
+      order.save!
+
+      expect(order.approver_1_approved_at).to be_nil
+
+      freeze_time do
+        order.update!(approver_2: approver2)
+        expect(order.reload.approver_1_approved_at).to eq(Time.current)
+        expect(order.approver_2_approved_at).to be_nil
+      end
+    end
+
+    it "records approval timestamps when a contractor is assigned" do
+      company = Company.create!(name: "Vendor Corp")
+      freeze_time do
+        order = build_valid_order(company: company, approver_2: approver2)
+        order.save!
+
+        order.update!(contractor: contractor)
+        order.reload
+        expect(order.approver_1_approved_at).to eq(Time.current)
+        expect(order.approver_2_approved_at).to eq(Time.current)
+      end
+    end
   end
 
   describe "callbacks" do
