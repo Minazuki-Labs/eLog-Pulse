@@ -16,12 +16,18 @@ class CommentsController < ApplicationController
 
     @comment = @ticket.comments.build(comment_params)
     @comment.user = current_user
+    @comment.closing_ticket = (params[:complete_case] == "1" && current_user.staff?)
 
-    success = ActiveRecord::Base.transaction do
-      ticket_saved = @ticket.changed? ? @ticket.save : true
+    success = false
+    ActiveRecord::Base.transaction do
       comment_saved = @comment.save
+      ticket_saved = comment_saved && (@ticket.changed? ? @ticket.save : true)
 
-      ticket_saved && comment_saved
+      if comment_saved && ticket_saved
+        success = true
+      else
+        raise ActiveRecord::Rollback
+      end
     end
 
     if success

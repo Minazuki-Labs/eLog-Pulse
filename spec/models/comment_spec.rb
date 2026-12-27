@@ -109,6 +109,42 @@ RSpec.describe Comment, type: :model do
         expect(comment).to be_valid
       end
     end
+
+    describe "image_required_for_closing" do
+      %w[image/png image/jpeg].each do |content_type|
+        it "is valid when closing_ticket is true and a #{content_type} image is attached" do
+          comment = build(:comment, closing_ticket: true)
+          file = Rack::Test::UploadedFile.new(
+            StringIO.new("image content"),
+            content_type,
+            original_filename: "photo.bin"
+          )
+          comment.attachment.attach(file)
+
+          expect(comment).to be_valid
+        end
+      end
+
+      it "is invalid when closing_ticket is true and no attachment is attached" do
+        comment = build(:comment, closing_ticket: true)
+
+        expect(comment).not_to be_valid
+        expect(comment.errors[:attachment]).to include("must be a JPEG or PNG photo to close the ticket")
+      end
+
+      it "is invalid when closing_ticket is true and a PDF is attached" do
+        comment = build(:comment, closing_ticket: true)
+        pdf = Rack::Test::UploadedFile.new(
+          StringIO.new("pdf content"),
+          "application/pdf",
+          original_filename: "doc.pdf"
+        )
+        comment.attachment.attach(pdf)
+
+        expect(comment).not_to be_valid
+        expect(comment.errors[:attachment]).to include("must be a JPEG or PNG photo to close the ticket")
+      end
+    end
   end
 
   # ── Callbacks ─────────────────────────────────────────────────
