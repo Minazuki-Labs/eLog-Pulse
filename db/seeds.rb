@@ -313,9 +313,16 @@ Comment.create!(
   jobsheet: "C1109"
 )
 
-Comment.create!(
+closing_comment = Comment.new(
   ticket: ticket3,
   user: employee3,
   body: "Monitor delivered",
-  jobsheet: "C2345"
+  jobsheet: "C2345",
+  closing_ticket: true
 )
+closing_comment.attachment.attach(
+  io: File.open(Rails.root.join("public/icon.png")),
+  filename: "monitor_delivered.png",
+  content_type: "image/png"
+)
+closing_comment.save!
