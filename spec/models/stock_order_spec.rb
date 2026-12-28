@@ -193,12 +193,14 @@ RSpec.describe StockOrder, type: :model do
   end
 
   describe ".accessible_by" do
-    it "returns all orders for non-contractor, non-manager admins" do
+    it "returns all orders for admins" do
       admin = create(:user, :employee, admin: true, manager: false)
+      manager_admin = create(:user, :employee, admin: true, manager: true)
       order = build_valid_order
       order.save!
 
       expect(described_class.accessible_by(admin)).to include(order)
+      expect(described_class.accessible_by(manager_admin)).to include(order)
     end
 
     it "returns own orders for standard users" do

@@ -34,7 +34,7 @@ class StockOrder < ApplicationRecord
   after_update :check_status_and_assignment_changes
 
   scope :accessible_by, ->(user) {
-    if user.admin? && !user.contractor? && !user.manager?
+    if user.admin?
       all
     elsif user.contractor? || user.manager?
       where(
