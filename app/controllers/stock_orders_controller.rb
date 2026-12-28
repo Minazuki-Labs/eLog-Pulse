@@ -16,11 +16,13 @@ class StockOrdersController < ApplicationController
     @source = "pending"
     @stock_orders = StockOrder.accessible_by(current_user)
                               .where(status: :pending)
-                              .where(
-                                "stock_orders.contractor_id = ? OR stock_orders.approver_1_id = ? OR stock_orders.approver_2_id = ?",
-                                current_user.id, current_user.id, current_user.id
-                              )
                               .includes(:user, :school, :stock_sub_items)
+    unless current_user.admin?
+      @stock_orders = @stock_orders.where(
+        "stock_orders.contractor_id = ? OR stock_orders.approver_1_id = ? OR stock_orders.approver_2_id = ?",
+        current_user.id, current_user.id, current_user.id
+      )
+    end
     apply_filters_and_group
   end
 
