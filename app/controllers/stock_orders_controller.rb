@@ -6,9 +6,9 @@ class StockOrdersController < ApplicationController
   def index
     @source = "index"
     @stock_orders = StockOrder.accessible_by(current_user)
-                              .where(user_id: current_user.id)
                               .where.not(status: [ :rejected, :completed ])
                               .includes(:user, :school, :stock_sub_items)
+    @stock_orders = @stock_orders.where(user_id: current_user.id) unless current_user.admin?
     apply_filters_and_group
   end
 
