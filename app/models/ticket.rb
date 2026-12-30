@@ -8,6 +8,7 @@ class Ticket < ApplicationRecord
   belongs_to :assignee, class_name: "User", optional: true
 
   has_many :comments, dependent: :destroy
+  has_one_attached :photo
 
   attr_accessor :updater
 
@@ -15,6 +16,7 @@ class Ticket < ApplicationRecord
   validates :teacher_email, format: { with: URI::MailTo::EMAIL_REGEXP }
   validate :equipment_must_belong_to_location
   validate :validate_contractor_permissions, if: -> { updater&.contractor? }
+  validate :acceptable_photo, if: -> { photo.attached? }
 
   after_update :log_manual_activity, if: -> { updater.present? && tracking_changes_present? }
 
@@ -105,6 +107,18 @@ class Ticket < ApplicationRecord
   def validate_contractor_permissions
     if completed? && status_changed?
       errors.add(:status, "cannot be set to completed by technicians")
+    end
+  end
+
+  def acceptable_photo
+    return unless photo.attached?
+
+    unless photo.content_type.in?(%w[image/png image/jpeg])
+      errors.add(:photo, "must be a JPEG or PNG image")
+    end
+
+    if photo.byte_size > 10.megabytes
+      errors.add(:photo, "must be smaller than 10 MB")
     end
   end
 

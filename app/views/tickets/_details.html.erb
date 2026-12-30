@@ -54,6 +54,41 @@
           <%= simple_format @ticket.description %>
         </div>
       </div>
+
+      <% if @ticket.photo.attached? %>
+        <div class="mt-6 sm:mt-8 space-y-3 sm:space-y-4">
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+            </svg>
+            Attached Picture
+          </h4>
+          <div class="bg-slate-50/50 p-4 sm:p-5 rounded-2xl border border-slate-100 space-y-3">
+            <%= link_to rails_blob_path(@ticket.photo, disposition: "preview"), target: "_blank", rel: "noopener", class: "block overflow-hidden rounded-xl border border-slate-200 bg-white group" do %>
+              <%= image_tag @ticket.photo, class: "max-h-96 w-auto mx-auto object-contain transition-transform duration-200 group-hover:scale-[1.01]", alt: "Ticket picture" %>
+            <% end %>
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <span class="text-xs font-medium text-slate-500 truncate max-w-[200px] sm:max-w-xs">
+                <%= @ticket.photo.filename %>
+              </span>
+              <div class="flex items-center gap-2">
+                <%= link_to rails_blob_path(@ticket.photo, disposition: "preview"), target: "_blank", rel: "noopener", class: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 shadow-sm transition-all shrink-0" do %>
+                  <span>Open Full Size</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                <% end %>
+                <%= link_to rails_blob_path(@ticket.photo, disposition: "attachment"), class: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 shadow-sm transition-all shrink-0" do %>
+                  <span>Download</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
     </div>
 
     <div class="w-full md:w-80 shrink-0 bg-slate-50 border-t md:border-t-0 md:border-l border-slate-100 p-5 sm:p-8 md:p-10">

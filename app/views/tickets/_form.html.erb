@@ -102,13 +102,30 @@
     </div>
 
     <!-- Description Section -->
-    <div class="border-t border-slate-100 pt-8">
+    <div class="border-t border-slate-100 pt-8 space-y-6">
       <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-6 ml-1">Additional Information</h3>
       <div class="flex flex-col gap-2">
         <%= f.label :description, "Description (optional)", class: "text-sm font-black text-slate-700 ml-1" %>
         <%= f.text_area :description, 
             placeholder: "Describe the technical issue in detail (optional)...",
             class: "w-full rounded-[1.6rem] border-none bg-slate-50 focus:bg-white focus:ring-4 focus:ring-blue-500/10 transition-all p-6 text-slate-700 placeholder:text-slate-400 min-h-[150px] resize-none" %>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <%= f.label :photo, "Picture (optional)", class: "text-sm font-black text-slate-700 ml-1" %>
+        <p class="text-xs text-slate-500 ml-1">JPEG or PNG only, max 10 MB.</p>
+        <%= f.file_field :photo,
+            accept: "image/png,image/jpeg",
+            class: "w-full rounded-2xl border-none bg-slate-50 focus:bg-white focus:ring-4 focus:ring-blue-500/10 transition-all p-4 text-sm text-slate-700 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-900 file:text-white hover:file:bg-blue-600 file:cursor-pointer" %>
+        <% if f.object.persisted? && f.object.photo.attached? && f.object.photo.blob&.persisted? %>
+          <div class="mt-2 flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+            <%= image_tag f.object.photo, class: "w-14 h-14 object-cover rounded-xl border border-slate-200 shrink-0", alt: "Current ticket picture" %>
+            <div class="min-w-0 text-xs text-slate-600">
+              <p class="font-bold text-slate-800 truncate"><%= f.object.photo.filename %></p>
+              <p class="text-slate-400">Uploading a new picture will replace this one.</p>
+            </div>
+          </div>
+        <% end %>
       </div>
     </div>
 
